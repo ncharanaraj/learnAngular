@@ -1,0 +1,126 @@
+<app-back-button navigateTo="/employees">Back</app-back-button>
+
+@if(isLoading()){
+    <app-shimmer></app-shimmer>
+}
+
+@else {
+    <div class="bg-white border border-gray-200 rounded-xl p-6 mt-6 max-w-4xl mx-auto">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    
+            <!-- Personal Info -->
+            <p class="text-xs font-medium text-gray-400 uppercase tracking-wide border-b border-gray-100 pb-2 mb-4">Personal
+                Information</p>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-medium text-gray-500">Full Name <span class="text-red-500">*</span></label>
+                    <input type="text" formControlName="fullName" placeholder="Enter full name"
+                        class="h-9 border border-gray-200 rounded-lg px-3 text-sm focus:outline-none focus:border-blue-500" />
+                    @if (form.get('fullName')?.invalid && form.get('fullName')?.touched) {
+                        <span class="text-xs text-red-500">Full name is required.</span>
+                    }
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-medium text-gray-500">Email <span class="text-red-500">*</span></label>
+                    <input type="email" formControlName="email" placeholder="Enter email"
+                        class="h-9 border border-gray-200 rounded-lg px-3 text-sm focus:outline-none focus:border-blue-500" />
+                    @if (form.get('email')?.invalid && form.get('email')?.touched) {
+                        <span class="text-xs text-red-500">Please enter a valid email address.</span>
+                    }
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-medium text-gray-500">Phone <span class="text-red-500">*</span></label>
+                    <input type="text" formControlName="phone" placeholder="Enter phone"
+                        class="h-9 border border-gray-200 rounded-lg px-3 text-sm focus:outline-none focus:border-blue-500" />
+                    @if (form.get('phone')?.invalid && form.get('phone')?.touched) {
+                        <span class="text-xs text-red-500">Phone number is required.</span>
+                    }
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-medium text-gray-500">Gender <span class="text-red-500">*</span></label>
+                    <select formControlName="gender"
+                        class="h-9 border border-gray-200 rounded-lg px-3 text-sm focus:outline-none focus:border-blue-500">
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                    @if (form.get('gender')?.invalid && form.get('gender')?.touched) {
+                        <span class="text-xs text-red-500">Gender is required.</span>
+                    }
+                </div>
+            </div>
+    
+            <!-- Employment Details -->
+            <p class="text-xs font-medium text-gray-400 uppercase tracking-wide border-b border-gray-100 pb-2 mb-4 mt-6">
+                Employment Details</p>
+            <div class="grid grid-cols-3 gap-4">
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-medium text-gray-500">Employee Type <span
+                            class="text-red-500">*</span></label>
+                    <select formControlName="employeeType"
+                        class="h-9 border border-gray-200 rounded-lg px-3 text-sm focus:outline-none focus:border-blue-500">
+                        <option value="">Select type</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+                    </select>
+                    @if (form.get('employeeType')?.invalid && form.get('employeeType')?.touched) {
+                        <span class="text-xs text-red-500">Employee type is required.</span>
+                    }
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-medium text-gray-500">Department <span class="text-red-500">*</span></label>
+                    <select formControlName="departmentId" (change)="onDepartmentChange($event)"
+                        class="h-9 border border-gray-200 rounded-lg px-3 text-sm focus:outline-none focus:border-blue-500">
+                        <option value="">Select department</option>
+                        @for (department of departments(); track department.departmentId) {
+                            <option [value]="department.departmentId">{{department.departmentName}}</option>
+                        }
+                    </select>
+                    @if (form.get('departmentId')?.invalid && form.get('departmentId')?.touched) {
+                        <span class="text-xs text-red-500">Department is required.</span>
+                    }
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-medium text-gray-500">Designation <span class="text-red-500">*</span></label>
+                    <select formControlName="designationId"
+                        class="h-9 border border-gray-200 rounded-lg px-3 text-sm focus:outline-none focus:border-blue-500 disabled:bg-gray-300">
+                        <option value="">Select designation</option>
+                        @for (designation of designations(); track designation.designationId) {
+                            <option [value]="designation.designationId">{{designation.designationName}}</option>
+                        }
+                    </select>
+                    @if (form.get('designationId')?.invalid && form.get('designationId')?.touched) {
+                        <span class="text-xs text-red-500">Designation is required.</span>
+                    }
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-medium text-gray-500">Date of Joining <span
+                            class="text-red-500">*</span></label>
+                    <input type="date" formControlName="dateOfJoining"
+                        class="h-9 border border-gray-200 rounded-lg px-3 text-sm focus:outline-none focus:border-blue-500" />
+                    @if (form.get('dateOfJoining')?.invalid && form.get('dateOfJoining')?.touched) {
+                        <span class="text-xs text-red-500">Date of joining is required.</span>
+                    }
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-medium text-gray-500">Salary <span class="text-red-500">*</span></label>
+                    <input type="number" formControlName="salary" placeholder="Enter salary"
+                        class="h-9 border border-gray-200 rounded-lg px-3 text-sm focus:outline-none focus:border-blue-500" />
+                        @if (form.get('salary')?.invalid && form.get('salary')?.touched) {
+                            <span class="text-xs text-red-500">Salary is required.</span>
+                        }
+                </div>
+            </div>
+    
+            <!-- Footer -->
+            <div class="flex justify-end gap-2 mt-6 pt-4 border-t border-gray-100">
+                <button type="submit" [disabled]="form.invalid"
+                    class="h-9 px-5 rounded-lg bg-blue-900 text-blue-100 text-sm font-medium hover:bg-blue-700 disabled:opacity-50 cursor-pointer">
+                    {{isEditMode() ? 'Update' : 'Add'}} Employee
+                </button>
+            </div>
+    
+        </form>
+    </div>
+}

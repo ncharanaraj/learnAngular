@@ -1,0 +1,68 @@
+<div class="p-6">
+  <!-- Toolbar -->
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-lg font-medium">Employees</h2>
+    <button routerLink="/employees/add"
+      class="flex items-center gap-2 bg-blue-900 text-blue-100 px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 cursor-pointer">
+      <i class="ph ph-plus"></i> Add Employee
+    </button>
+  </div>
+
+  @if (isLoading()) {
+   <app-shimmer></app-shimmer>
+  }
+
+  @else {
+
+
+  <!-- Table -->
+  <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-50 text-xs uppercase text-gray-500 tracking-wide">
+        <tr>
+          <th class="px-4 py-3 text-left">Emp ID</th>
+          <th class="px-4 py-3 text-left">Name</th>
+          <th class="px-4 py-3 text-left">Department</th>
+          <th class="px-4 py-3 text-left">Designation</th>
+          <th class="px-4 py-3 text-left">Type</th>
+          <th class="px-4 py-3 text-left">Salary</th>
+          <th class="px-4 py-3 text-left">Joined</th>
+          <th class="px-4 py-3 text-left">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        @for (emp of employees(); track emp.employeeId) {
+        <tr class="hover:bg-gray-50">
+          <td class="px-4 py-3">#{{ emp.employeeId }}</td>
+          <td class="px-4 py-3 font-medium">{{ emp.fullName }}</td>
+          <td class="px-4 py-3 text-gray-600">{{ emp.departmentName }}</td>
+          <td class="px-4 py-3 text-gray-600">{{ emp.designationName }}</td>
+          <td class="px-4 py-3">
+            <span class="px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+              {{ emp.employeeType }}
+            </span>
+          </td>
+          <td class="px-4 py-3">₹{{ emp.salary | number }}</td>
+          <td class="px-4 py-3 text-gray-600">{{ emp.dateOfJoining | date:'dd MMM yyyy' }}</td>
+          <td class="px-4 py-3">
+            <div class="flex items-center gap-2">
+              <button (click)="viewEmployee(emp.employeeId)"
+                class="p-1.5 rounded-md border border-gray-200 hover:bg-blue-50 text-blue-700 cursor-pointer"
+                title="View">
+                <i class="ph ph-eye"></i>
+              </button>
+              <button (click)="editEmployee(emp.employeeId)" class="p-1.5 rounded-md border border-gray-200 hover:bg-green-50 text-green-700 cursor-pointer" title="Edit">
+                <i class="ph ph-pencil-simple"></i>
+              </button>
+              <button (click)="deleteEmployee(emp.employeeId)" class="p-1.5 rounded-md border border-gray-200 hover:bg-red-50 text-red-700 cursor-pointer" title="Delete">
+                <i class="ph ph-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>
