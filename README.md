@@ -1,59 +1,26 @@
-# LearnAngular
+# Employee directory · Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.6.
+An Angular and TypeScript practice application for browsing employee records, viewing details and maintaining department and designation selections.
 
-## Development server
+## Explore the implementation
 
-To start a local development server, run:
+- [Routing](src/app/app.routes.ts) lazy-loads the employee module. The [feature routes](src/app/pages/employee/employee-routing-module.ts) load individual views on demand.
+- [Employee form](src/app/pages/employee/employee-form/employee-form.ts) uses reactive forms, validators and signals to handle both add and edit modes.
+- [Employee state](src/app/services/employee-state.ts) shares department data. [Employee service](src/app/services/employee-service.ts) keeps HTTP calls separate from the views.
 
-```bash
-ng serve
+## Run locally
+
+Use a current Node.js LTS release and npm.
+
+```sh
+npm ci
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open http://localhost:4200/employees. The default [environment](src/environments/environment.development.ts) targets an external demo API. Availability and data depend on that service. Use synthetic data and an isolated API for write tests.
 
-## Code scaffolding
+## Review and test
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Open a profile at `/employees/view/:id`, then compare `/employees/add` and `/employees/edit/:id` to see how the form handles initial values. Check required fields and department-dependent designations before submitting.
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Run `npm test` for the configured Angular test runner and `npm run build` for a production build.
